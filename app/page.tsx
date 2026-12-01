@@ -1,39 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import Reviews from "@/components/Reviews";
-
-const OFFICE = "918708247758";
-
-type Item = {
-  id: number;
-  title: string;
-  loc: string;
-  info: string;
-  price: string;
-  type: string;
-  img: string;
-  icon: string;
-  phone?: string;
-  owner?: string;
-  ownerName?: string;
-};
-
-const defaults: Item[] = [
-  { id: 1, title: "Royal Villa", loc: "Sector 150, Noida", info: "4 Beds | 4 Baths | 3200 sq ft", price: "₹4.2 Cr", type: "Villa", img: "/images/p1.jpg", icon: "🏡" },
-  { id: 2, title: "Luxury Apartment", loc: "Greater Noida West", info: "3 Beds | 3 Baths | 1850 sq ft", price: "₹1.35 Cr", type: "Apartment", img: "/images/p2.jpg", icon: "🏢" },
-  { id: 3, title: "Green Valley Plot", loc: "Yamuna Expressway", info: "250 sq yd", price: "₹85 Lakh", type: "Plot", img: "/images/p3.jpg", icon: "🌳" },
-  { id: 4, title: "Golden Orchid Villa", loc: "Sector 128, Noida", info: "5 Beds | 5 Baths | 4500 sq ft", price: "₹5.6 Cr", type: "Villa", img: "/images/p4.jpg", icon: "🏡" },
-  { id: 5, title: "Urban Nest 2BHK", loc: "Sector 137, Noida", info: "2 Beds | 2 Baths | 1050 sq ft", price: "₹78 Lakh", type: "Apartment", img: "/images/p5.jpg", icon: "🏢" },
-  { id: 6, title: "Business Hub", loc: "Sector 62, Noida", info: "Office | 2400 sq ft", price: "₹2.8 Cr", type: "Commercial", img: "/images/p6.jpg", icon: "🏬" },
-];
+import { defaults, fullNumber, type Item } from "@/data/properties";
 
 const types = ["All", "Villa", "Apartment", "Plot", "Commercial", "Other"];
-
-function fullNumber(raw?: string) {
-  const d = (raw || OFFICE).replace(/\D/g, "");
-  return d.length === 10 ? "91" + d : d;
-}
 
 export default function Home() {
   const [posts, setPosts] = useState<Item[]>([]);
@@ -132,7 +104,7 @@ export default function Home() {
             );
             return (
               <div className="card" key={p.id}>
-                <div className="pic">
+                <Link href={`/property/${p.id}`} className="pic">
                   <span style={{ fontSize: 60 }}>{p.icon}</span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -142,9 +114,13 @@ export default function Home() {
                   />
                   <span className="tag">{p.type}</span>
                   {p.owner && <span className="new-tag">User Post</span>}
-                </div>
+                </Link>
                 <div className="info">
-                  <h3>{p.title}</h3>
+                  <h3>
+                    <Link href={`/property/${p.id}`} className="title-link">
+                      {p.title}
+                    </Link>
+                  </h3>
                   <p>
                     📍{" "}
                     <a
@@ -159,6 +135,10 @@ export default function Home() {
                   <p>{p.info}</p>
                   <span className="price">{p.price}</span>
                   {p.ownerName && <p className="by">Posted by {p.ownerName}</p>}
+
+                  <Link href={`/property/${p.id}`} className="detail-link">
+                    View Details →
+                  </Link>
 
                   <div className="actions">
                     <a
@@ -183,6 +163,36 @@ export default function Home() {
               </div>
             );
           })}
+        </div>
+      </div>
+
+      <div className="about-wrap">
+        <div className="section" id="about">
+          <h2>About Us</h2>
+          <p className="about-text">
+            Dream Point Properties helps families and investors find the right
+            villa, apartment, plot or commercial space in Noida and Greater
+            Noida. Browse listings, contact owners directly on WhatsApp, and
+            post your own property in minutes.
+          </p>
+          <div className="feat-grid">
+            <div className="feat-box">
+              <h4>Wide Choice</h4>
+              <p>Villas, apartments, plots and commercial spaces in one place.</p>
+            </div>
+            <div className="feat-box">
+              <h4>Prime Locations</h4>
+              <p>Properties across Noida, Greater Noida and Yamuna Expressway.</p>
+            </div>
+            <div className="feat-box">
+              <h4>Direct Contact</h4>
+              <p>Chat or call the owner directly with one tap.</p>
+            </div>
+            <div className="feat-box">
+              <h4>Post Your Own</h4>
+              <p>Sign up and list your property with photos for free.</p>
+            </div>
+          </div>
         </div>
       </div>
 
