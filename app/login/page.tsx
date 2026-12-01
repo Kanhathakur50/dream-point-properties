@@ -34,7 +34,7 @@ export default function Login() {
     <div className="auth-wrap">
       <div className="auth-box">
         <h2>Welcome Back</h2>
-        <p className="sub">Apne account mein login karo</p>
+        <p className="sub">login</p>
         <form onSubmit={handleSubmit}>
           <input name="email" type="email" required placeholder="Email" />
           <input name="password" type="password" required placeholder="Password" />
