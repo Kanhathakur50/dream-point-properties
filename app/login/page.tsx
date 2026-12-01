@@ -34,7 +34,7 @@ export default function Login() {
     <div className="auth-wrap">
       <div className="auth-box">
         <h2>Welcome Back</h2>
-        <p className="sub">login</p>
+        <p className="sub">Login to your account</p>
         <form onSubmit={handleSubmit}>
           <input name="email" type="email" required placeholder="Email" />
           <input name="password" type="password" required placeholder="Password" />
